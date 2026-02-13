@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pilluu Valentine 💘</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:pink;
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+}
+
+.card{
+  background:white;
+  padding:60px 80px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 0 25px rgba(0,0,0,0.2);
+  position:relative;
+  width:520px;
+}
+
+h1{font-size:42px;margin-bottom:25px;}
+h2{font-size:22px;margin-bottom:20px;color:#333;}
+
+button{
+  font-size:18px;
+  padding:12px 35px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  margin:10px;
+  transition:0.2s ease;
+}
+
+#yesBtn{background:crimson;color:white;}
+#yesBtn:hover{transform:scale(1.08);}
+#noBtn{background:lightgray;position:absolute;}
+
+.optionBtn{
+  display:block;
+  width:100%;
+  margin:10px 0;
+  background:#f3f3f3;
+}
+
+/* GIF */
+.gifBox{
+  margin:25px auto;
+  border-radius:20px;
+  overflow:hidden;
+  width:480px;
+  height:340px;
+}
+
+.gifBox img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* CONFETTI */
+.confetti{
+  position:fixed;
+  top:-20px;
+  opacity:0.9;
+  z-index:9999;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0deg);}
+  100%{transform:translateY(110vh) rotate(720deg);}
+}
+
+/* HUG POPUP */
+#hugPopup{
+  position:fixed;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:500;
+  background:transparent;
+}
+
+#hugBox{
+  background:white;
+  padding:60px;
+  border-radius:20px;
+  text-align:center;
+  width:420px;
+  box-shadow:0 0 40px rgba(0,0,0,0.3);
+  animation:pop 0.4s ease;
+}
+
+#hugBox h1{
+  font-size:40px;
+  margin-bottom:25px;
+}
+
+@keyframes pop{
+  0%{transform:scale(0.7);}
+  100%{transform:scale(1);}
+}
+
+/* FINAL HEART */
+#finalOverlay{
+  position:fixed;
+  inset:0;
+  background:rgba(255,192,203,0.95);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:200;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.8s ease;
+}
+
+#heartWrap{
+  width:320px;
+  height:320px;
+  transform:rotate(-45deg);
+  animation:heartbeat 2.2s infinite;
+  position:relative;
+}
+
+#heartShape{
+  position:absolute;
+  inset:0;
+  background:red;
+}
+
+#heartShape:before,
+#heartShape:after{
+  content:"";
+  position:absolute;
+  width:320px;
+  height:320px;
+  background:red;
+  border-radius:50%;
+}
+
+#heartShape:before{top:-160px;left:0;}
+#heartShape:after{left:160px;top:0;}
+
+#heartText{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transform:rotate(45deg);
+  font-size:30px;
+  font-weight:bold;
+  color:white;
+  text-align:center;
+}
+
+@keyframes heartbeat{
+  0%{transform:rotate(-45deg) scale(1);}
+  25%{transform:rotate(-45deg) scale(1.05);}
+  50%{transform:rotate(-45deg) scale(1);}
+  75%{transform:rotate(-45deg) scale(1.03);}
+  100%{transform:rotate(-45deg) scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>Pilluuu,<br>will you be my Valentine? ❤️</h1>
+  <button id="yesBtn">YES</button>
+  <button id="noBtn">NO</button>
+  <div class="hint">Tip: the NO button is shy 😭</div>
+</div>
+
+<div id="hugPopup">
+  <div id="hugBox">
+    <h1>🤗 Come Claim Your Hug 🤗</h1>
+    <button onclick="showFinal()">Claim Now 💕</button>
+  </div>
+</div>
+
+<div id="finalOverlay">
+  <div id="heartWrap">
+    <div id="heartShape"></div>
+    <div id="heartText">
+      Happy Valentine’s Day <br> Babe 💕
+    </div>
+  </div>
+</div>
+
+<script>
+// PRELOAD CAT GIF
+const preloadGif = new Image();
+preloadGif.src = "https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif";
+
+const card=document.getElementById("card");
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+
+noBtn.style.top="230px";
+noBtn.style.left="350px";
+
+noBtn.addEventListener("mouseover",()=>{
+  let x=Math.random()*350;
+  let y=Math.random()*250;
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+});
+
+yesBtn.onclick=()=>{
+  launchConfetti();
+  setTimeout(launchConfetti,600);
+  celebrationScreen(); // no delay anymore
+};
+
+function celebrationScreen(){
+  card.innerHTML=`
+    <h1>💖 YAY Pillu!!! 💖</h1>
+    <h2>Best decision ever 😘</h2>
+
+    <div class="gifBox">
+      <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" alt="Cat kisses">
+    </div>
+
+    <h2>I love you ❤️</h2>
+    <p><b>For your surprise... answer this quiz 😌</b></p>
+    <button onclick="startQuiz()">Start Quiz 🎁</button>
+  `;
+}
+
+const quiz=[
+  {q:"Where did we first meet? 💕",options:["Marine Drive","Juhu","Bandra Fort","Gateway"],correct:1},
+  {q:"Our special date? 📅",options:["14 Feb 2023","14 Sep 2023","01 Jan 2024","25 Dec"],correct:1},
+  {q:"Favourite food? 🍽️",options:["You","Koli Food","Konkani Food","All of them"],correct:3},
+  {q:"Who is the cutest girlfriend? 😌",options:["Bhakti","Someone else","Random person","Neighbour’s cat"],correct:0},
+  {q:"Who loves Bhakti the most in the universe? 🌎",options:["Me","Future me","Even older me","All versions of me"],correct:3},
+  {q:"If I pull you closer… what do you do? 💕",options:["Freeze","Smile shyly","Say nothing and let it happen","Pull me even closer"],correct:3},
+  {q:"If someone says I’m cute… what do you say? 😌",options:["I know","He’s mine BITCH","That’s obvious","Excuse me, sorry?"],correct:1}
+];
+
+let qIndex=0;
+
+function startQuiz(){
+  qIndex=0;
+  showQuestion();
+}
+
+function showQuestion(){
+  let current=quiz[qIndex];
+  card.innerHTML=`<h2>${current.q}</h2><div id="options"></div>`;
+  const optDiv=document.getElementById("options");
+
+  current.options.forEach((text,i)=>{
+    let btn=document.createElement("button");
+    btn.className="optionBtn";
+    btn.innerText=text;
+
+    btn.onclick=()=>{
+      if(i===current.correct){
+        qIndex++;
+        if(qIndex>=quiz.length){
+          showHugPopup();
+        }else{
+          showQuestion();
+        }
+      }else{
+        alert("Wrong Pilluuu 😭 Try again!");
+      }
+    };
+
+    optDiv.appendChild(btn);
+  });
+}
+
+function showHugPopup(){
+  document.getElementById("hugPopup").style.display="flex";
+  launchConfetti();
+  setTimeout(launchConfetti,600);
+}
+
+function showFinal(){
+  document.getElementById("hugPopup").style.display="none";
+  card.style.display="none";
+  const overlay=document.getElementById("finalOverlay");
+  overlay.style.pointerEvents="auto";
+  overlay.style.opacity="1";
+}
+
+function launchConfetti(){
+  for(let i=0;i<350;i++){
+    setTimeout(()=>{
+      const c=document.createElement("div");
+      c.className="confetti";
+      c.style.left=Math.random()*100+"vw";
+
+      let size=Math.random()*12+6;
+      c.style.width=size+"px";
+      c.style.height=size+"px";
+
+      c.style.borderRadius=Math.random()>0.5?"50%":"2px";
+      c.style.background="hsl("+Math.random()*360+",100%,60%)";
+      c.style.animationDuration=(Math.random()*2+2)+"s";
+
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),4500);
+    },i*5);
+  }
+}
+</script>
+
+</body>
+</html>
